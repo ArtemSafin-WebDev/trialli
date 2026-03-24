@@ -1,0 +1,110 @@
+User-Agent: *               # правила для всех роботов
+Disallow: /cgi-bin          #
+Disallow: /bitrix/          # папка с системными файлами битрикса
+Disallow: *bitrix_*=        # GET-запросы битрикса
+Disallow: /local/           # папка с системными файлами битрикса
+Disallow: /*index.php$      # дубли страниц index.php
+Disallow: /auth/            # авторизация
+Disallow: *auth=            # авторизация
+Disallow: /personal/        # личный кабинет
+Disallow: *register=        # регистрация
+Disallow: *forgot_password= # забыли пароль
+Disallow: *change_password= # изменить пароль
+Disallow: *login=           # логин
+Disallow: *logout=          # выход
+Disallow: */search/         # поиск
+Disallow: *action=          # действия
+Disallow: *print=           # печать
+Disallow: *?new=Y           # новая страница
+Disallow: *?edit=           # редактирование
+Disallow: *?preview=        # предпросмотр
+Disallow: *backurl=         # трекбеки
+Disallow: *back_url=        # трекбеки
+Disallow: *back_url_admin=  # трекбеки
+Disallow: *captcha          # каптча
+Disallow: */feed            # все фиды
+Disallow: */rss             # rss фид
+Disallow: *?FILTER*=        # здесь и ниже различные популярные параметры фильтров
+Disallow: *?ei=
+Disallow: *?p=
+Disallow: *?q=
+Disallow: *?tags=
+Disallow: *B_ORDER=
+Disallow: *BRAND=
+Disallow: *CLEAR_CACHE=
+Disallow: *ELEMENT_CODE=
+Disallow: *SECTION_PATH=
+Disallow: *ELEMENT_ID=
+Disallow: *price_from=
+Disallow: *price_to=
+Disallow: *PROPERTY_TYPE=
+Disallow: *PROPERTY_WIDTH=
+Disallow: *PROPERTY_HEIGHT=
+Disallow: *PROPERTY_DIA=
+Disallow: *PROPERTY_OPENING_COUNT=
+Disallow: *PROPERTY_SELL_TYPE=
+Disallow: *PROPERTY_MAIN_TYPE=
+Disallow: *PROPERTY_PRICE[*]=
+Disallow: *S_LAST=
+Disallow: *SECTION_ID=
+Disallow: *SECTION[*]=
+Disallow: *SHOWALL=
+Disallow: *SHOW_ALL=
+Disallow: *SHOWBY=
+Disallow: *SORT=
+Disallow: *SPHRASE_ID=
+Disallow: *TYPE=
+Disallow: *utm*=            # ссылки с utm-метками
+Disallow: *openstat=        # ссылки с метками openstat
+Disallow: *from=            # ссылки с метками from
+Allow: */upload/            # открываем папку с файлами uploads
+Allow: /bitrix/*.js         # здесь и далее открываем для индексации скрипты
+Allow: /bitrix/*.css
+Allow: /local/*.js
+Allow: /local/*.css
+Allow: /local/*.jpg
+Allow: /local/*.jpeg
+Allow: /local/*.png
+Allow: /local/*.gif
+Allow: /search/map.php
+Disallow: /club/search/
+Disallow: /club/group/search/
+Disallow: /club/forum/search/
+Disallow: /communication/forum/search/
+Disallow: /communication/blog/search.php
+Disallow: /club/gallery/tags/
+Disallow: /examples/my-components/
+Disallow: /examples/download/download_private/
+Disallow: /auth/
+Disallow: /auth.php
+Disallow: /personal/
+Disallow: /communication/forum/user/
+Disallow: /e-store/paid/detail.php
+Disallow: /e-store/affiliates/
+Disallow: /club/$
+Disallow: /club/messages/
+Disallow: /club/log/
+Disallow: /content/board/my/
+Disallow: /content/links/my/
+Disallow: /*/search/
+Disallow: /*PAGE_NAME=search
+Disallow: /*PAGE_NAME=user_post
+Disallow: /*PAGE_NAME=detail_slide_show
+Disallow: *?*
+Disallow: /content/
+Disallow: /catalogue/*/where-buy-internet/
+Disallow: /*?popular
+Disallow: /*?new
+Disallow: /*?sort
+Disallow: /*pdf
+Disallow: /catalogue/sistema-grm/rezinotekhnicheskie-izdeliya/vtulki-stabilizatora/rb-s-0130/
+Disallow: /?open
+Disallow: /?id
+Disallow: /?sphrase
+Disallow: /?category
+Disallow: *ecert*
+Disallow: /trialli/*
+Disallow: /old/*
+Allow: /?PAGE
+Host: https://trialli.ru
+Sitemap: https://trialli.ru/sitemap.xml

@@ -1,0 +1,88 @@
+.cart_items_item .item__photo{
+    min-width: 8rem;
+    min-height: 8rem;
+}
+.item__not_photo{
+    display: flex;
+    width: 100%;
+    gap: 1.6rem;
+}
+
+.pc_only {
+    display: flex !important;
+    /*flex-direction: column;*/
+}
+.mobile_only {
+    display: none !important;
+}
+.cart .cart_items_item .item__photo img{
+    border-radius: 4px;
+}
+@media (max-width: 600px) {
+    .cart .cart_items_item .item__photo{
+        width: 5.2rem;
+        height: 5.2rem;
+        min-width: 5.2rem;
+        min-height: 5.2rem;
+    }
+    .cart .cart_items_item .item__wrapper{
+        flex-direction: row;
+        align-items: start;
+    }
+    .item__not_photo{
+        flex-direction: column;
+        gap: 8px;
+    }
+    .cart .item__not_photo .item__prices{
+        order: -1;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: start;
+    }
+    .cart .cart_items_item .item__prices .item__prices_actual{
+        font-size: 1.4rem;
+        line-height: 1.4rem;
+    }
+    .cart .cart_items_item .item__info{
+        max-width: unset;
+        align-items: start;
+    }
+    .cart .cart_items_item .item__info p{
+        margin: 0;
+    }
+
+    .cart .cart_items_item .item__info h3{
+        text-align: start;
+        margin-bottom: 8px;
+    }
+
+    .cart .cart_items_item .item__counter{
+        flex-direction: row;
+        justify-content: space-between;
+        margin-top: 8px;
+    }
+    .cart_items_item .item__counter .item__buttons a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 3.2rem;
+        height: 3.2rem;
+        border-radius: 4rem;
+        border: 0.1rem solid #D1D1D2;
+        background: #FFFFFFE5;
+    }
+    .cart .cart_items_item .item__counter .item__counter_wrap{
+        /*background: none;*/
+    }
+    .cart .cart_items_item .item__photo img{
+        border-radius: 2px;
+    }
+    .pc_only {
+        display: none !important;
+    }
+    .mobile_only {
+        display: flex !important;
+        /*flex-direction: column;*/
+    }
+
+}

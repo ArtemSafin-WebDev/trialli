@@ -1,0 +1,25 @@
+
+
+
+.form-contact__list .form_input_row .input-default .select-underline__option-wrap {
+    background: #F1F1F2;
+    border: none;
+    border-radius: 28px;
+    padding: 12px 16px;
+    width: 100%;
+    color: #1A1919;
+    text-align: left;
+    line-height: 24px;
+}
+
+
+
+.form-contact__list .form_input_row .input-default .select-underline__dropdown .select-underline__option {
+   color: #1A1919;
+}
+
+.form-contact__desc{
+    color: black;
+    font-size: 14px;
+    margin-top: 15px;
+}

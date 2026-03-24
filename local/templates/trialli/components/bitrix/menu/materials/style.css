@@ -1,0 +1,22 @@
+.mat_sect_filter{
+    padding: 12px 40px 12px 2rem;
+    width: fit-content;
+}
+
+.mat_sect_filter .select-underline__input{
+    display: none;
+}
+
+.mat_sect_filter .select-underline__option--value {
+    background: none;
+    border: none;
+    border-bottom: 1px solid #AFAFAF;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    padding: 0.75em 3em 0.75em 0;
+    color: white;
+    min-width: 171px;
+    text-align: left;
+    font-size: 14px;
+}

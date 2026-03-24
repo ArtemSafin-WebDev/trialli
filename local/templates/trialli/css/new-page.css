@@ -1,0 +1,8 @@
+/*
+ * Styles for the upcoming new page.
+ * Keep this file isolated so we can build the page without touching base styles.
+ */
+
+.new-page {
+  /* page-level scope placeholder */
+}

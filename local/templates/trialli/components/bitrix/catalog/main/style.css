@@ -1,0 +1,62 @@
+.l-catalog__content-bottom{
+    margin-top: 3.2rem;
+}
+.advantages_list{
+    margin-bottom: 2.1rem;
+    gap: 35px 100px;
+}
+.article-default h2.seo_text_h2{
+    margin-bottom: 50px;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 30px;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    color: #fff;
+
+
+}
+.advantages_icon img{
+    max-width: 50px;
+}
+
+.advantages_text {
+    padding-left: 26px;
+    border-left: 1px solid rgb(190, 214, 0);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 18px;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.archive{
+    display: flex;
+    justify-content: space-between;
+}
+.archive_alert {
+    /*display: none;*/
+    max-width: 400px;
+    width: 100%;
+    height: min-content;
+    border-radius: .5rem;
+    padding: 15px;
+    margin-left: auto;
+    margin-bottom: 0px;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #FFFFFF;
+    border: 1px solid #BED600;
+}
+.flex_item_menu{
+    display: flex;
+    align-items: center;
+}
+.tsport_img{
+    height: 20px;
+}
