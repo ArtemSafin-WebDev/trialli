@@ -16,18 +16,194 @@
   <link href="../local/templates/trialli/css/new-page.css" rel="stylesheet" />
 </head>
 <body>
-  <main class="new-page"></main>
+  <main class="new-page">
+    <section class="new-page-news" aria-label="Новости Trialli">
+      <img class="new-page-news__ellipse" src="../local/templates/trialli/img/new-page/ellipse-bg.svg" alt="" aria-hidden="true" loading="lazy" />
+      <div class="new-page-news__inner">
+        <div class="new-page-news__header">
+          <h2 class="new-page-news__title">
+            НОВОСТИ
+          </h2>
+          <div class="new-page-news__nav">
+            <button class="new-page-news__nav-btn new-page-news__nav-btn--prev" type="button" aria-label="Предыдущая новость">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g filter="url(#newsNavPrevShadow)">
+                  <circle cx="24" cy="22" r="16" fill="#F9F9F9" fill-opacity="0.1" />
+                </g>
+                <path d="M26 17L21.2 21.9297L26 26.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <defs>
+                  <filter id="newsNavPrevShadow" x="0" y="0" width="48" height="48" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                    <feOffset dy="2" />
+                    <feGaussianBlur stdDeviation="4" />
+                    <feComposite in2="hardAlpha" operator="out" />
+                    <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0" />
+                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_68" />
+                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_68" result="shape" />
+                  </filter>
+                </defs>
+              </svg>
+            </button>
+            <button class="new-page-news__nav-btn new-page-news__nav-btn--next" type="button" aria-label="Следующая новость">
+              <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g filter="url(#newsNavNextShadow)">
+                  <circle cx="26" cy="24" r="16" fill="#F9F9F9" fill-opacity="0.1" />
+                </g>
+                <path d="M25 19L29.8 23.9297L25 28.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <defs>
+                  <filter id="newsNavNextShadow" x="0" y="0" width="52" height="52" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                    <feOffset dy="2" />
+                    <feGaussianBlur stdDeviation="5" />
+                    <feComposite in2="hardAlpha" operator="out" />
+                    <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0" />
+                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_65" />
+                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_65" result="shape" />
+                  </filter>
+                </defs>
+              </svg>
+            </button>
+          </div>
+        </div>
 
-  <script src="../bitrix/js/main/core/core.js"></script>
-  <script src="../local/templates/trialli/js/vendor/modernizr.js"></script>
-  <script src="../local/templates/trialli/npm/jquery.min.js"></script>
-  <script src="../local/templates/trialli/npm/jquery.custom-select.js"></script>
-  <script src="../local/templates/trialli/npm/jquery.magnific-popup.min.js"></script>
-  <script src="../local/templates/trialli/js/owl.min.js"></script>
-  <script src="../local/templates/trialli/js/bootstrap.min.js"></script>
+        <div class="new-page-news__slider swiper">
+          <div class="swiper-wrapper">
+            <article class="new-page-news-card swiper-slide">
+              <img class="new-page-news-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp" alt="Новинки TRIALLI май 2023" loading="lazy" />
+              <h3 class="new-page-news-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
+              <div class="new-page-news-card__meta">
+                <time class="new-page-news-card__date" datetime="2023-04-19">19.04.2023</time>
+                <span class="new-page-news-card__tag">НОВИНКИ</span>
+              </div>
+            </article>
+
+            <article class="new-page-news-card swiper-slide">
+              <img class="new-page-news-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp" alt="Новинки TRIALLI май 2023" loading="lazy" />
+              <h3 class="new-page-news-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
+              <div class="new-page-news-card__meta">
+                <time class="new-page-news-card__date" datetime="2023-04-19">19.04.2023</time>
+                <span class="new-page-news-card__tag">НОВИНКИ</span>
+              </div>
+            </article>
+
+            <article class="new-page-news-card swiper-slide">
+              <img class="new-page-news-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp" alt="Новинки TRIALLI май 2023" loading="lazy" />
+              <h3 class="new-page-news-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
+              <div class="new-page-news-card__meta">
+                <time class="new-page-news-card__date" datetime="2023-04-19">19.04.2023</time>
+                <span class="new-page-news-card__tag">НОВИНКИ</span>
+              </div>
+            </article>
+
+            <article class="new-page-news-card swiper-slide">
+              <img class="new-page-news-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp" alt="Новинки TRIALLI май 2023" loading="lazy" />
+              <h3 class="new-page-news-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
+              <div class="new-page-news-card__meta">
+                <time class="new-page-news-card__date" datetime="2023-04-19">19.04.2023</time>
+                <span class="new-page-news-card__tag">НОВИНКИ</span>
+              </div>
+            </article>
+
+            <article class="new-page-news-card swiper-slide">
+              <img class="new-page-news-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp" alt="Новинки TRIALLI май 2023" loading="lazy" />
+              <h3 class="new-page-news-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
+              <div class="new-page-news-card__meta">
+                <time class="new-page-news-card__date" datetime="2023-04-19">19.04.2023</time>
+                <span class="new-page-news-card__tag">НОВИНКИ</span>
+              </div>
+            </article>
+          </div>
+          <div class="new-page-news__fade new-page-news__fade--left" aria-hidden="true"></div>
+          <div class="new-page-news__fade new-page-news__fade--right" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer class="footer" id="footer">
+    <div class="page__container">
+        <div class="footer__center">
+                <div class="footer__about">
+                    <div class="footer__logotype">
+                                                    <div class="logo-image"><img
+                                        src="/local/templates/trialli/img/logo-mini.svg" alt=""/></div>
+                                                </div>
+                </div>
+                <div class="footer__menu">
+                    
+    <div>
+        <a href="/about/">
+            О бренде        </a>
+    </div>
+    <div>
+        <a href="/about/garantiynye-obyazatelstva/">
+            Гарантия        </a>
+    </div>
+    <div>
+        <a href="/where-buy/">
+            Точки продаж        </a>
+    </div>
+    <div>
+        <a href="/materials/">
+            Документы        </a>
+    </div>
+                </div>
+                <div class="footer__info">
+                    <a href="tel:88005558965" class="footer__phone">
+                        <svg class="icons">
+                            <use xlink:href="/local/templates/trialli/img/icons.svg#phone"></use>
+                        </svg>
+                        <span>8 800 555-89-65</span></a>
+                        <div class="footer__social">
+        <nav class="nav-social">
+                            <a href="https://vk.com/trialli_ru" target="_blank">
+                    <svg class="icons">
+                        <use xlink:href="/local/templates/trialli/img/social.svg#vk"></use>
+                    </svg>
+                </a>
+                            <a href="https://www.youtube.com/user/carvilleracing/" target="_blank">
+                    <svg class="icons">
+                        <use xlink:href="/local/templates/trialli/img/social.svg#youtube"></use>
+                    </svg>
+                </a>
+                            <a href="https://www.youtube.com/user/carvilleracing/" target="_blank">
+                    <svg class="icons">
+                        <use xlink:href="/local/templates/trialli/img/social.svg#r"></use>
+                    </svg>
+                </a>
+                            <a href="https://www.drive2.ru/o/carvilleshop/" target="_blank">
+                    <svg class="icons">
+                        <use xlink:href="/local/templates/trialli/img/social.svg#d2"></use>
+                    </svg>
+                </a>
+                            <a href="https://t.me/carvilleru" target="_blank">
+                    <svg class="icons">
+                        <use xlink:href="/local/templates/trialli/img/social.svg#telegram"></use>
+                    </svg>
+                </a>
+                    </nav>
+    </div>
+
+                </div>
+        </div>
+        <div class="footer__center footer_second">
+            <div class="footer__about">
+                <div class="footer__lasttext"> 2026 © ООО "ЭРЛАЙН".<br/>Производитель автозапчастей и автоаксессуаров.<br/>Все
+                    права защищены. Реализация в РФ и СНГ.
+                </div>
+            </div>
+            <nav class="footer__nav">
+                <ul>
+                    <li><a class="policy_link" href="/private-policy/">Пользовательское соглашение</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</footer>
+
   <script src="../local/templates/trialli/npm/swiper-bundle.min.js"></script>
-  <script src="../local/templates/trialli/js/custom.js"></script>
-  <script src="../local/templates/trialli/js/cart.js"></script>
-  <script src="../local/templates/trialli/js/fancybox.umd.js"></script>
+  <script src="../local/templates/trialli/js/new-page.js"></script>
 </body>
 </html>
