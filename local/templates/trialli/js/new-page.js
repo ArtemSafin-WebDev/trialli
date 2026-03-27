@@ -1,45 +1,195 @@
 (function () {
-  const sliderElement = document.querySelector(".new-page-news__slider");
-  const prevBtn = document.querySelector(".new-page-news__nav-btn--prev");
-  const nextBtn = document.querySelector(".new-page-news__nav-btn--next");
-
-  if (!sliderElement || typeof Swiper === "undefined") {
+  if (typeof Swiper === "undefined") {
     return;
   }
 
-  const slider = new Swiper(sliderElement, {
-    init: false,
-    speed: 550,
-    spaceBetween: 16,
-    slidesPerView: "auto",
-    watchOverflow: false,
-    navigation: {
-      prevEl: prevBtn,
-      nextEl: nextBtn,
-    },
-  });
+  function initProductCardGalleries() {
+    const productCards = document.querySelectorAll(".product-card");
 
-  function syncFades(swiperInstance) {
-    const target = swiperInstance || slider;
-    const noOverflow =
-      Math.abs(target.maxTranslate() - target.minTranslate()) < 1;
-    const atStart = noOverflow || target.isBeginning;
-    const atEnd = noOverflow || target.isEnd;
+    productCards.forEach(function (card) {
+      const visual = card.querySelector(".product-card__visual");
+      const mainImage = visual && visual.querySelector(".product-card__image");
+      const thumbsElement = visual && visual.querySelector(".product-card__thumbs");
 
-    sliderElement.classList.toggle("is-at-start", atStart);
-    sliderElement.classList.toggle("is-at-end", atEnd);
+      if (!visual || !mainImage || !thumbsElement) {
+        return;
+      }
+
+      if (visual.querySelector(".product-card__gallery-main")) {
+        return;
+      }
+
+      const thumbItems = Array.from(
+        thumbsElement.querySelectorAll(".product-card__thumb"),
+      );
+
+      const slideSources = thumbItems
+        .map(function (thumbItem) {
+          const thumbImage =
+            thumbItem.tagName === "IMG"
+              ? thumbItem
+              : thumbItem.querySelector("img");
+
+          return thumbImage ? thumbImage.getAttribute("src") : null;
+        })
+        .filter(Boolean);
+
+      if (!slideSources.length && mainImage.getAttribute("src")) {
+        slideSources.push(mainImage.getAttribute("src"));
+      }
+
+      if (!slideSources.length) {
+        return;
+      }
+
+      const mainSliderElement = document.createElement("div");
+      mainSliderElement.className = "product-card__gallery-main swiper";
+
+      const mainSliderWrapper = document.createElement("div");
+      mainSliderWrapper.className = "swiper-wrapper";
+
+      slideSources.forEach(function (src) {
+        const slide = document.createElement("div");
+        slide.className = "swiper-slide";
+
+        const image = document.createElement("img");
+        image.className = "product-card__image";
+        image.src = src;
+        image.alt = mainImage.alt;
+        image.loading = "lazy";
+
+        slide.appendChild(image);
+        mainSliderWrapper.appendChild(slide);
+      });
+
+      mainSliderElement.appendChild(mainSliderWrapper);
+      visual.insertBefore(mainSliderElement, thumbsElement);
+      mainImage.remove();
+
+      const thumbsWrapper = document.createElement("div");
+      thumbsWrapper.className = "swiper-wrapper";
+
+      thumbItems.forEach(function (thumbItem) {
+        const thumbSlide = document.createElement("div");
+        thumbSlide.className = "swiper-slide";
+        thumbSlide.appendChild(thumbItem);
+        thumbsWrapper.appendChild(thumbSlide);
+      });
+
+      thumbsElement.innerHTML = "";
+      thumbsElement.classList.add("swiper", "product-card__thumbs-swiper");
+      thumbsElement.removeAttribute("aria-hidden");
+      thumbsElement.appendChild(thumbsWrapper);
+
+      const thumbsSwiper = new Swiper(thumbsElement, {
+        slidesPerView: "auto",
+        spaceBetween: 8,
+        centeredSlides: true,
+        centeredSlidesBounds: true,
+        watchSlidesProgress: true,
+        slideToClickedSlide: true,
+        allowTouchMove: false,
+        nested: true,
+      });
+
+      new Swiper(mainSliderElement, {
+        speed: 450,
+        effect: "fade",
+        fadeEffect: {
+          crossFade: true,
+        },
+        nested: true,
+        thumbs: {
+          swiper: thumbsSwiper,
+        },
+      });
+    });
   }
 
-  slider.on("init", syncFades);
-  slider.on(
-    "slideChange transitionEnd reachBeginning reachEnd fromEdge resize",
-    syncFades,
-  );
+  initProductCardGalleries();
+
+  const sliderConfigs = [
+    {
+      sliderSelector: ".weekly-products__slider",
+      prevSelector: ".weekly-products__nav-btn--prev",
+      nextSelector: ".weekly-products__nav-btn--next",
+      hasStartFade: true,
+      hasEndFade: true,
+    },
+    {
+      sliderSelector: ".news-slider__slider",
+      prevSelector: ".news-slider__nav-btn--prev",
+      nextSelector: ".news-slider__nav-btn--next",
+      hasStartFade: true,
+      hasEndFade: true,
+    },
+  ];
+
+  const instances = sliderConfigs
+    .map(function (config) {
+      const sliderElement = document.querySelector(config.sliderSelector);
+
+      if (!sliderElement) {
+        return null;
+      }
+
+      const prevBtn = document.querySelector(config.prevSelector);
+      const nextBtn = document.querySelector(config.nextSelector);
+      const hasNavigation = Boolean(prevBtn && nextBtn);
+
+      const slider = new Swiper(sliderElement, {
+        init: false,
+        speed: 550,
+        spaceBetween: 16,
+        slidesPerView: "auto",
+        watchOverflow: false,
+        navigation: hasNavigation
+          ? {
+              prevEl: prevBtn,
+              nextEl: nextBtn,
+            }
+          : undefined,
+      });
+
+      function syncFades(swiperInstance) {
+        const target = swiperInstance || slider;
+        const noOverflow =
+          Math.abs(target.maxTranslate() - target.minTranslate()) < 1;
+        const atStart = noOverflow || target.isBeginning;
+        const atEnd = noOverflow || target.isEnd;
+
+        if (config.hasStartFade) {
+          sliderElement.classList.toggle("is-at-start", atStart);
+        }
+
+        if (config.hasEndFade) {
+          sliderElement.classList.toggle("is-at-end", atEnd);
+        }
+      }
+
+      slider.on("init", syncFades);
+      slider.on(
+        "slideChange transitionEnd reachBeginning reachEnd fromEdge resize",
+        syncFades,
+      );
+
+      slider.init();
+
+      return {
+        slider: slider,
+        syncFades: syncFades,
+      };
+    })
+    .filter(Boolean);
+
+  if (!instances.length) {
+    return;
+  }
 
   window.addEventListener("resize", function () {
-    slider.update();
-    syncFades();
+    instances.forEach(function (instance) {
+      instance.slider.update();
+      instance.syncFades();
+    });
   });
-
-  slider.init();
 })();

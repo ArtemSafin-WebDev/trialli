@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,195 +16,607 @@
   <link href="../local/templates/trialli/css/adaptive_new.css" rel="stylesheet" />
   <link href="../local/templates/trialli/css/new-page.css" rel="stylesheet" />
 </head>
+
 <body>
-  <main class="new-page">
-    <section class="new-page-news" aria-label="Новости Trialli">
-      <img class="new-page-news__ellipse" src="../local/templates/trialli/img/new-page/ellipse-bg.svg" alt="" aria-hidden="true" loading="lazy" />
-      <div class="new-page-news__inner">
-        <div class="new-page-news__header">
-          <h2 class="new-page-news__title">
-            НОВОСТИ
+  <main class="promo-page">
+
+
+    <section class="weekly-products" aria-label="Новинки недели">
+      <div class="weekly-products__inner">
+        <div class="weekly-products__header">
+          <h2 class="weekly-products__title">
+            <span class="weekly-products__title-line">
+              <span class="weekly-products__title-accent">НОВИНКИ</span>
+              <span class="weekly-products__title-text">НЕДЕЛИ</span>
+            </span>
           </h2>
-          <div class="new-page-news__nav">
-            <button class="new-page-news__nav-btn new-page-news__nav-btn--prev" type="button" aria-label="Предыдущая новость">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <g filter="url(#newsNavPrevShadow)">
-                  <circle cx="24" cy="22" r="16" fill="#F9F9F9" fill-opacity="0.1" />
-                </g>
-                <path d="M26 17L21.2 21.9297L26 26.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                <defs>
-                  <filter id="newsNavPrevShadow" x="0" y="0" width="48" height="48" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
-                    <feOffset dy="2" />
-                    <feGaussianBlur stdDeviation="4" />
-                    <feComposite in2="hardAlpha" operator="out" />
-                    <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0" />
-                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_68" />
-                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_68" result="shape" />
-                  </filter>
-                </defs>
+
+          <div class="weekly-products__nav">
+            <button class="weekly-products__nav-btn weekly-products__nav-btn--prev" type="button"
+              aria-label="Предыдущий товар">
+              <svg width="32" height="32" viewBox="0 0 32 32">
+                <path
+                  d="M18.5236 10.4629C18.2269 10.174 17.752 10.18 17.463 10.4766L12.1398 15.9443L17.4767 21.1377C17.7735 21.4265 18.2484 21.4197 18.5372 21.123C18.826 20.8262 18.8202 20.3514 18.5236 20.0625L14.2609 15.915L18.5372 11.5234C18.8261 11.2267 18.8201 10.7519 18.5236 10.4629Z" />
               </svg>
             </button>
-            <button class="new-page-news__nav-btn new-page-news__nav-btn--next" type="button" aria-label="Следующая новость">
-              <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <g filter="url(#newsNavNextShadow)">
-                  <circle cx="26" cy="24" r="16" fill="#F9F9F9" fill-opacity="0.1" />
-                </g>
-                <path d="M25 19L29.8 23.9297L25 28.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                <defs>
-                  <filter id="newsNavNextShadow" x="0" y="0" width="52" height="52" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                    <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
-                    <feOffset dy="2" />
-                    <feGaussianBlur stdDeviation="5" />
-                    <feComposite in2="hardAlpha" operator="out" />
-                    <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0" />
-                    <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_65" />
-                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_65" result="shape" />
-                  </filter>
-                </defs>
+            <button class="weekly-products__nav-btn weekly-products__nav-btn--next" type="button"
+              aria-label="Следующий товар">
+              <svg width="32" height="32" viewBox="0 0 32 32">
+                <path
+                  d="M14.4764 10.4629C14.7731 10.174 15.248 10.18 15.537 10.4766L20.8602 15.9443L15.5233 21.1377C15.2265 21.4265 14.7516 21.4197 14.4628 21.123C14.174 20.8262 14.1798 20.3514 14.4764 20.0625L18.7391 15.915L14.4628 11.5234C14.1739 11.2267 14.1799 10.7519 14.4764 10.4629Z" />
               </svg>
             </button>
           </div>
         </div>
 
-        <div class="new-page-news__slider swiper">
+        <div class="weekly-products__slider swiper">
           <div class="swiper-wrapper">
-            <article class="new-page-news-card swiper-slide">
-              <img class="new-page-news-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp" alt="Новинки TRIALLI май 2023" loading="lazy" />
-              <h3 class="new-page-news-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
-              <div class="new-page-news-card__meta">
-                <time class="new-page-news-card__date" datetime="2023-04-19">19.04.2023</time>
-                <span class="new-page-news-card__tag">НОВИНКИ</span>
+            <article class="product-card swiper-slide">
+              <div class="product-card__visual">
+                <img class="product-card__image"
+                  src="../local/templates/trialli/img/new-page/new-week-product-main.png"
+                  alt="Суппорт тормозной для автомобилей Лада" loading="lazy" />
+                <div class="product-card__thumbs" aria-hidden="true">
+                  <img class="product-card__thumb"
+                    src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt="" loading="lazy" />
+                  <img class="product-card__thumb"
+                    src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt="" loading="lazy" />
+                  <span class="product-card__thumb product-card__thumb--overlay">
+                    <img src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt=""
+                      loading="lazy" />
+                    <span class="product-card__thumb-overlay"></span>
+                    <img class="product-card__thumb-corner-icon"
+                      src="../local/templates/trialli/img/new-page/new-week-card-corner-icon.svg" alt="" />
+                  </span>
+                </div>
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__title">Суппорт тормозной для автомобилей Лада</h3>
+                <div class="product-card__sku-row">
+                  <span class="product-card__sku">LRAC 1980</span>
+                  <img class="product-card__sku-icon"
+                    src="../local/templates/trialli/img/new-page/new-week-sku-icon.svg" alt="" aria-hidden="true" />
+                </div>
+                <img class="product-card__divider"
+                  src="../local/templates/trialli/img/new-page/new-week-divider.svg" alt="" aria-hidden="true" />
+                <div class="product-card__prices">
+                  <span class="product-card__old-price">
+                    <span>2 710</span>
+                    <img class="product-card__ruble-icon"
+                      src="../local/templates/trialli/img/new-page/new-week-ruble.svg" alt="" aria-hidden="true" />
+                  </span>
+                  <span class="product-card__current-price">2 710 ₽</span>
+                </div>
+                <button class="product-card__button" type="button">
+                  <span class="product-card__button-text">В КОРЗИНУ</span>
+                </button>
               </div>
             </article>
 
-            <article class="new-page-news-card swiper-slide">
-              <img class="new-page-news-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp" alt="Новинки TRIALLI май 2023" loading="lazy" />
-              <h3 class="new-page-news-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
-              <div class="new-page-news-card__meta">
-                <time class="new-page-news-card__date" datetime="2023-04-19">19.04.2023</time>
-                <span class="new-page-news-card__tag">НОВИНКИ</span>
+            <article class="product-card swiper-slide">
+              <div class="product-card__visual">
+                <img class="product-card__image"
+                  src="../local/templates/trialli/img/new-page/new-week-product-main.png"
+                  alt="Суппорт тормозной для автомобилей Лада" loading="lazy" />
+                <div class="product-card__thumbs" aria-hidden="true">
+                  <img class="product-card__thumb"
+                    src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt="" loading="lazy" />
+                  <img class="product-card__thumb"
+                    src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt="" loading="lazy" />
+                  <span class="product-card__thumb product-card__thumb--overlay">
+                    <img src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt=""
+                      loading="lazy" />
+                    <span class="product-card__thumb-overlay"></span>
+                    <img class="product-card__thumb-corner-icon"
+                      src="../local/templates/trialli/img/new-page/new-week-card-corner-icon.svg" alt="" />
+                  </span>
+                </div>
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__title">Суппорт тормозной для автомобилей Лада</h3>
+                <div class="product-card__sku-row">
+                  <span class="product-card__sku">LRAC 1980</span>
+                  <img class="product-card__sku-icon"
+                    src="../local/templates/trialli/img/new-page/new-week-sku-icon.svg" alt="" aria-hidden="true" />
+                </div>
+                <img class="product-card__divider"
+                  src="../local/templates/trialli/img/new-page/new-week-divider.svg" alt="" aria-hidden="true" />
+                <div class="product-card__prices">
+                  <span class="product-card__old-price">
+                    <span>2 710</span>
+                    <img class="product-card__ruble-icon"
+                      src="../local/templates/trialli/img/new-page/new-week-ruble.svg" alt="" aria-hidden="true" />
+                  </span>
+                  <span class="product-card__current-price">2 710 ₽</span>
+                </div>
+                <button class="product-card__button" type="button">
+                  <span class="product-card__button-text">В КОРЗИНУ</span>
+                </button>
               </div>
             </article>
 
-            <article class="new-page-news-card swiper-slide">
-              <img class="new-page-news-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp" alt="Новинки TRIALLI май 2023" loading="lazy" />
-              <h3 class="new-page-news-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
-              <div class="new-page-news-card__meta">
-                <time class="new-page-news-card__date" datetime="2023-04-19">19.04.2023</time>
-                <span class="new-page-news-card__tag">НОВИНКИ</span>
+            <article class="product-card swiper-slide">
+              <div class="product-card__visual">
+                <img class="product-card__image"
+                  src="../local/templates/trialli/img/new-page/new-week-product-main.png"
+                  alt="Суппорт тормозной для автомобилей Лада" loading="lazy" />
+                <div class="product-card__thumbs" aria-hidden="true">
+                  <img class="product-card__thumb"
+                    src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt="" loading="lazy" />
+                  <img class="product-card__thumb"
+                    src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt="" loading="lazy" />
+                  <span class="product-card__thumb product-card__thumb--overlay">
+                    <img src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt=""
+                      loading="lazy" />
+                    <span class="product-card__thumb-overlay"></span>
+                    <img class="product-card__thumb-corner-icon"
+                      src="../local/templates/trialli/img/new-page/new-week-card-corner-icon.svg" alt="" />
+                  </span>
+                </div>
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__title">Суппорт тормозной для автомобилей Лада</h3>
+                <div class="product-card__sku-row">
+                  <span class="product-card__sku">LRAC 1980</span>
+                  <img class="product-card__sku-icon"
+                    src="../local/templates/trialli/img/new-page/new-week-sku-icon.svg" alt="" aria-hidden="true" />
+                </div>
+                <img class="product-card__divider"
+                  src="../local/templates/trialli/img/new-page/new-week-divider.svg" alt="" aria-hidden="true" />
+                <div class="product-card__prices">
+                  <span class="product-card__old-price">
+                    <span>2 710</span>
+                    <img class="product-card__ruble-icon"
+                      src="../local/templates/trialli/img/new-page/new-week-ruble.svg" alt="" aria-hidden="true" />
+                  </span>
+                  <span class="product-card__current-price">2 710 ₽</span>
+                </div>
+                <button class="product-card__button" type="button">
+                  <span class="product-card__button-text">В КОРЗИНУ</span>
+                </button>
               </div>
             </article>
 
-            <article class="new-page-news-card swiper-slide">
-              <img class="new-page-news-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp" alt="Новинки TRIALLI май 2023" loading="lazy" />
-              <h3 class="new-page-news-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
-              <div class="new-page-news-card__meta">
-                <time class="new-page-news-card__date" datetime="2023-04-19">19.04.2023</time>
-                <span class="new-page-news-card__tag">НОВИНКИ</span>
+            <article class="product-card swiper-slide">
+              <div class="product-card__visual">
+                <img class="product-card__image"
+                  src="../local/templates/trialli/img/new-page/new-week-product-main.png"
+                  alt="Суппорт тормозной для автомобилей Лада" loading="lazy" />
+                <div class="product-card__thumbs" aria-hidden="true">
+                  <img class="product-card__thumb"
+                    src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt="" loading="lazy" />
+                  <img class="product-card__thumb"
+                    src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt="" loading="lazy" />
+                  <span class="product-card__thumb product-card__thumb--overlay">
+                    <img src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt=""
+                      loading="lazy" />
+                    <span class="product-card__thumb-overlay"></span>
+                    <img class="product-card__thumb-corner-icon"
+                      src="../local/templates/trialli/img/new-page/new-week-card-corner-icon.svg" alt="" />
+                  </span>
+                </div>
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__title">Суппорт тормозной для автомобилей Лада</h3>
+                <div class="product-card__sku-row">
+                  <span class="product-card__sku">LRAC 1980</span>
+                  <img class="product-card__sku-icon"
+                    src="../local/templates/trialli/img/new-page/new-week-sku-icon.svg" alt="" aria-hidden="true" />
+                </div>
+                <img class="product-card__divider"
+                  src="../local/templates/trialli/img/new-page/new-week-divider.svg" alt="" aria-hidden="true" />
+                <div class="product-card__prices">
+                  <span class="product-card__old-price">
+                    <span>2 710</span>
+                    <img class="product-card__ruble-icon"
+                      src="../local/templates/trialli/img/new-page/new-week-ruble.svg" alt="" aria-hidden="true" />
+                  </span>
+                  <span class="product-card__current-price">2 710 ₽</span>
+                </div>
+                <button class="product-card__button" type="button">
+                  <span class="product-card__button-text">В КОРЗИНУ</span>
+                </button>
               </div>
             </article>
 
-            <article class="new-page-news-card swiper-slide">
-              <img class="new-page-news-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp" alt="Новинки TRIALLI май 2023" loading="lazy" />
-              <h3 class="new-page-news-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
-              <div class="new-page-news-card__meta">
-                <time class="new-page-news-card__date" datetime="2023-04-19">19.04.2023</time>
-                <span class="new-page-news-card__tag">НОВИНКИ</span>
+            <article class="product-card swiper-slide">
+              <div class="product-card__visual">
+                <img class="product-card__image"
+                  src="../local/templates/trialli/img/new-page/new-week-product-main.png"
+                  alt="Суппорт тормозной для автомобилей Лада" loading="lazy" />
+                <div class="product-card__thumbs" aria-hidden="true">
+                  <img class="product-card__thumb"
+                    src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt="" loading="lazy" />
+                  <img class="product-card__thumb"
+                    src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt="" loading="lazy" />
+                  <span class="product-card__thumb product-card__thumb--overlay">
+                    <img src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt=""
+                      loading="lazy" />
+                    <span class="product-card__thumb-overlay"></span>
+                    <img class="product-card__thumb-corner-icon"
+                      src="../local/templates/trialli/img/new-page/new-week-card-corner-icon.svg" alt="" />
+                  </span>
+                </div>
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__title">Суппорт тормозной для автомобилей Лада</h3>
+                <div class="product-card__sku-row">
+                  <span class="product-card__sku">LRAC 1980</span>
+                  <img class="product-card__sku-icon"
+                    src="../local/templates/trialli/img/new-page/new-week-sku-icon.svg" alt="" aria-hidden="true" />
+                </div>
+                <img class="product-card__divider"
+                  src="../local/templates/trialli/img/new-page/new-week-divider.svg" alt="" aria-hidden="true" />
+                <div class="product-card__prices">
+                  <span class="product-card__old-price">
+                    <span>2 710</span>
+                    <img class="product-card__ruble-icon"
+                      src="../local/templates/trialli/img/new-page/new-week-ruble.svg" alt="" aria-hidden="true" />
+                  </span>
+                  <span class="product-card__current-price">2 710 ₽</span>
+                </div>
+                <button class="product-card__button" type="button">
+                  <span class="product-card__button-text">В КОРЗИНУ</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="product-card swiper-slide">
+              <div class="product-card__visual">
+                <img class="product-card__image"
+                  src="../local/templates/trialli/img/new-page/new-week-product-main.png"
+                  alt="Суппорт тормозной для автомобилей Лада" loading="lazy" />
+                <div class="product-card__thumbs" aria-hidden="true">
+                  <img class="product-card__thumb"
+                    src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt="" loading="lazy" />
+                  <img class="product-card__thumb"
+                    src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt="" loading="lazy" />
+                  <span class="product-card__thumb product-card__thumb--overlay">
+                    <img src="../local/templates/trialli/img/new-page/new-week-product-main.png" alt=""
+                      loading="lazy" />
+                    <span class="product-card__thumb-overlay"></span>
+                    <img class="product-card__thumb-corner-icon"
+                      src="../local/templates/trialli/img/new-page/new-week-card-corner-icon.svg" alt="" />
+                  </span>
+                </div>
+              </div>
+              <div class="product-card__body">
+                <h3 class="product-card__title">Суппорт тормозной для автомобилей Лада</h3>
+                <div class="product-card__sku-row">
+                  <span class="product-card__sku">LRAC 1980</span>
+                  <img class="product-card__sku-icon"
+                    src="../local/templates/trialli/img/new-page/new-week-sku-icon.svg" alt="" aria-hidden="true" />
+                </div>
+                <img class="product-card__divider"
+                  src="../local/templates/trialli/img/new-page/new-week-divider.svg" alt="" aria-hidden="true" />
+                <div class="product-card__prices">
+                  <span class="product-card__old-price">
+                    <span>2 710</span>
+                    <img class="product-card__ruble-icon"
+                      src="../local/templates/trialli/img/new-page/new-week-ruble.svg" alt="" aria-hidden="true" />
+                  </span>
+                  <span class="product-card__current-price">2 710 ₽</span>
+                </div>
+                <button class="product-card__button" type="button">
+                  <span class="product-card__button-text">В КОРЗИНУ</span>
+                </button>
               </div>
             </article>
           </div>
-          <div class="new-page-news__fade new-page-news__fade--left" aria-hidden="true"></div>
-          <div class="new-page-news__fade new-page-news__fade--right" aria-hidden="true"></div>
+          <div class="weekly-products__fade weekly-products__fade--left" aria-hidden="true"></div>
+          <div class="weekly-products__fade weekly-products__fade--right" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shop-banner" aria-label="CarvilleShop">
+      <div class="shop-banner__inner">
+        <img class="shop-banner__image" src="../local/templates/trialli/img/new-page/banner-trialli.webp"
+          alt="" aria-hidden="true" loading="lazy" />
+        <div class="shop-banner__content">
+          <img class="shop-banner__logo" src="../local/templates/trialli/img/new-page/carvilleshop-logo.svg"
+            alt="Carville Shop" loading="lazy" />
+          <h2 class="shop-banner__title">ПОКУПАЙТЕ ОРИГИНАЛЬНЫЕ ТОВАРЫ TRIALLI НА CARVILLESHOP</h2>
+          <div class="shop-banner__footer">
+            <p class="shop-banner__description">
+              CARVILLESHOP – фирменный интернет-магазин брендов LUZAR, TRIALLI, STARTVOLT, AIRLINE и CARVILLE RACING
+            </p>
+            <a class="shop-banner__button" href="https://carvilleshop.ru/" target="_blank"
+              rel="noopener noreferrer">
+              <span class="shop-banner__button-text">Carvilleshop</span>
+              <img class="shop-banner__button-icon"
+                src="../local/templates/trialli/img/new-page/carvilleshop-arrow.svg" alt="" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-grid" aria-label="Категории товаров Trialli">
+      <span class="catalog-grid__glow-main" aria-hidden="true"></span>
+      <div class="catalog-grid__inner">
+        <h2 class="catalog-grid__title">
+          <span class="catalog-grid__title-accent">&gt;12 000 SKU</span>
+          <span class="catalog-grid__title-text">ТОВАРОВ</span>
+        </h2>
+
+        <div class="catalog-grid__cards">
+          <a class="catalog-grid-card" href="#">
+            <p class="catalog-grid-card__title">Тормозная система</p>
+            <span class="catalog-grid-card__badge">&gt;2040 SKU</span>
+            <img class="catalog-grid-card__image catalog-grid-card__image--brake"
+              src="../local/templates/trialli/img/new-page/catalog-grid-brake.webp" alt="" aria-hidden="true"
+              loading="lazy" />
+          </a>
+
+          <a class="catalog-grid-card" href="#">
+            <p class="catalog-grid-card__title">Амортизаторы и опоры</p>
+            <span class="catalog-grid-card__badge">&gt;2040 SKU</span>
+            <img class="catalog-grid-card__image catalog-grid-card__image--shock"
+              src="../local/templates/trialli/img/new-page/catalog-grid-shock.webp" alt="" aria-hidden="true"
+              loading="lazy" />
+          </a>
+
+          <a class="catalog-grid-card" href="#">
+            <p class="catalog-grid-card__title">Ремни и ролики</p>
+            <span class="catalog-grid-card__badge">&gt;2040 SKU</span>
+            <img class="catalog-grid-card__image catalog-grid-card__image--belts"
+              src="../local/templates/trialli/img/new-page/catalog-grid-belts.webp" alt="" aria-hidden="true"
+              loading="lazy" />
+          </a>
+
+          <a class="catalog-grid-card" href="#">
+            <p class="catalog-grid-card__title">Система выпуска<br>отработавших газов</p>
+            <span class="catalog-grid-card__badge">&gt;2040 SKU</span>
+            <img class="catalog-grid-card__image catalog-grid-card__image--exhaust"
+              src="../local/templates/trialli/img/new-page/catalog-grid-exhaust.webp" alt="" aria-hidden="true"
+              loading="lazy" />
+          </a>
+
+          <a class="catalog-grid-card" href="#">
+            <p class="catalog-grid-card__title">Ступицы и<br>ремкомплекты</p>
+            <span class="catalog-grid-card__badge">&gt;2040 SKU</span>
+            <img class="catalog-grid-card__image catalog-grid-card__image--hubs"
+              src="../local/templates/trialli/img/new-page/catalog-grid-hubs.webp" alt="" aria-hidden="true"
+              loading="lazy" />
+          </a>
+
+          <a class="catalog-grid-card" href="#">
+            <p class="catalog-grid-card__title">Сцепление</p>
+            <span class="catalog-grid-card__badge">&gt;2040 SKU</span>
+            <img class="catalog-grid-card__image catalog-grid-card__image--clutch"
+              src="../local/templates/trialli/img/new-page/catalog-grid-clutch.webp" alt="" aria-hidden="true"
+              loading="lazy" />
+          </a>
+
+          <a class="catalog-grid-card" href="#">
+            <p class="catalog-grid-card__title">Шрусы и приводы</p>
+            <span class="catalog-grid-card__badge">&gt;2040 SKU</span>
+            <img class="catalog-grid-card__image catalog-grid-card__image--cv"
+              src="../local/templates/trialli/img/new-page/catalog-grid-cv.webp" alt="" aria-hidden="true"
+              loading="lazy" />
+          </a>
+
+          <a class="catalog-grid-card" href="#">
+            <p class="catalog-grid-card__title">Газовые упоры</p>
+            <span class="catalog-grid-card__badge">&gt;2040 SKU</span>
+            <img class="catalog-grid-card__image catalog-grid-card__image--gas"
+              src="../local/templates/trialli/img/new-page/catalog-grid-gas.webp" alt="" aria-hidden="true"
+              loading="lazy" />
+          </a>
+
+          <a class="catalog-grid-card" href="#">
+            <p class="catalog-grid-card__title">Подшипники</p>
+            <span class="catalog-grid-card__badge">&gt;2040 SKU</span>
+            <img class="catalog-grid-card__image catalog-grid-card__image--bearing"
+              src="../local/templates/trialli/img/new-page/catalog-grid-bearing.webp" alt="" aria-hidden="true"
+              loading="lazy" />
+          </a>
+
+          <a class="catalog-grid-card" href="#">
+            <p class="catalog-grid-card__title">Прокладки</p>
+            <span class="catalog-grid-card__badge">&gt;2040 SKU</span>
+            <img class="catalog-grid-card__image catalog-grid-card__image--gasket"
+              src="../local/templates/trialli/img/new-page/catalog-grid-gasket.webp" alt="" aria-hidden="true"
+              loading="lazy" />
+          </a>
+
+          <a class="catalog-grid-card" href="#">
+            <p class="catalog-grid-card__title">Резинотехнические<br>изделия</p>
+            <span class="catalog-grid-card__badge">&gt;2040 SKU</span>
+            <img class="catalog-grid-card__image catalog-grid-card__image--rti"
+              src="../local/templates/trialli/img/new-page/catalog-grid-rti.webp" alt="" aria-hidden="true"
+              loading="lazy" />
+          </a>
+
+          <a class="catalog-grid-card" href="#">
+            <p class="catalog-grid-card__title">Рулевое управление<br>и подвеска</p>
+            <span class="catalog-grid-card__badge">&gt;2040 SKU</span>
+            <img class="catalog-grid-card__image catalog-grid-card__image--steering"
+              src="../local/templates/trialli/img/new-page/catalog-grid-steering.webp" alt="" aria-hidden="true"
+              loading="lazy" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="news-slider" aria-label="Новости Trialli">
+
+      <div class="news-slider__inner">
+        <div class="news-slider__header">
+          <h2 class="news-slider__title">
+            НОВОСТИ
+          </h2>
+          <div class="news-slider__nav">
+            <button class="news-slider__nav-btn news-slider__nav-btn--prev" type="button"
+              aria-label="Предыдущая новость">
+              <svg width="32" height="32" viewBox="0 0 32 32">
+                <path
+                  d="M18.5236 10.4629C18.2269 10.174 17.752 10.18 17.463 10.4766L12.1398 15.9443L17.4767 21.1377C17.7735 21.4265 18.2484 21.4197 18.5372 21.123C18.826 20.8262 18.8202 20.3514 18.5236 20.0625L14.2609 15.915L18.5372 11.5234C18.8261 11.2267 18.8201 10.7519 18.5236 10.4629Z" />
+              </svg>
+            </button>
+            <button class="news-slider__nav-btn news-slider__nav-btn--next" type="button"
+              aria-label="Следующая новость">
+              <svg width="32" height="32" viewBox="0 0 32 32">
+                <path
+                  d="M14.4764 10.4629C14.7731 10.174 15.248 10.18 15.537 10.4766L20.8602 15.9443L15.5233 21.1377C15.2265 21.4265 14.7516 21.4197 14.4628 21.123C14.174 20.8262 14.1798 20.3514 14.4764 20.0625L18.7391 15.915L14.4628 11.5234C14.1739 11.2267 14.1799 10.7519 14.4764 10.4629Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="news-slider__slider swiper">
+          <div class="swiper-wrapper">
+            <a class="news-preview-card swiper-slide" href="/news/">
+              <div class="news-preview-card__image-wrap">
+                <img class="news-preview-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp"
+                  alt="Новинки TRIALLI май 2023" loading="lazy" />
+              </div>
+              <h3 class="news-preview-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
+              <div class="news-preview-card__meta">
+                <time class="news-preview-card__date" datetime="2023-04-19">19.04.2023</time>
+                <span class="news-preview-card__tag">НОВИНКИ</span>
+              </div>
+            </a>
+
+            <a class="news-preview-card swiper-slide" href="/news/">
+              <div class="news-preview-card__image-wrap">
+                <img class="news-preview-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp"
+                  alt="Новинки TRIALLI май 2023" loading="lazy" />
+              </div>
+              <h3 class="news-preview-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
+              <div class="news-preview-card__meta">
+                <time class="news-preview-card__date" datetime="2023-04-19">19.04.2023</time>
+                <span class="news-preview-card__tag">НОВИНКИ</span>
+              </div>
+            </a>
+
+            <a class="news-preview-card swiper-slide" href="/news/">
+              <div class="news-preview-card__image-wrap">
+                <img class="news-preview-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp"
+                  alt="Новинки TRIALLI май 2023" loading="lazy" />
+              </div>
+              <h3 class="news-preview-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
+              <div class="news-preview-card__meta">
+                <time class="news-preview-card__date" datetime="2023-04-19">19.04.2023</time>
+                <span class="news-preview-card__tag">НОВИНКИ</span>
+              </div>
+            </a>
+
+            <a class="news-preview-card swiper-slide" href="/news/">
+              <div class="news-preview-card__image-wrap">
+                <img class="news-preview-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp"
+                  alt="Новинки TRIALLI май 2023" loading="lazy" />
+              </div>
+              <h3 class="news-preview-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
+              <div class="news-preview-card__meta">
+                <time class="news-preview-card__date" datetime="2023-04-19">19.04.2023</time>
+                <span class="news-preview-card__tag">НОВИНКИ</span>
+              </div>
+            </a>
+
+            <a class="news-preview-card swiper-slide" href="/news/">
+              <div class="news-preview-card__image-wrap">
+                <img class="news-preview-card__image" src="../local/templates/trialli/img/new-page/news-card-image.webp"
+                  alt="Новинки TRIALLI май 2023" loading="lazy" />
+              </div>
+              <h3 class="news-preview-card__title">Новинки TRIALLI май 2023 года 1 июня 2023</h3>
+              <div class="news-preview-card__meta">
+                <time class="news-preview-card__date" datetime="2023-04-19">19.04.2023</time>
+                <span class="news-preview-card__tag">НОВИНКИ</span>
+              </div>
+            </a>
+          </div>
+          <div class="news-slider__fade news-slider__fade--left" aria-hidden="true"></div>
+          <div class="news-slider__fade news-slider__fade--right" aria-hidden="true"></div>
         </div>
       </div>
     </section>
   </main>
 
-<footer class="footer" id="footer">
+  <footer class="footer" id="footer">
     <div class="page__container">
-        <div class="footer__center">
-                <div class="footer__about">
-                    <div class="footer__logotype">
-                                                    <div class="logo-image"><img
-                                        src="/local/templates/trialli/img/logo-mini.svg" alt=""/></div>
-                                                </div>
-                </div>
-                <div class="footer__menu">
-                    
-    <div>
-        <a href="/about/">
-            О бренде        </a>
-    </div>
-    <div>
-        <a href="/about/garantiynye-obyazatelstva/">
-            Гарантия        </a>
-    </div>
-    <div>
-        <a href="/where-buy/">
-            Точки продаж        </a>
-    </div>
-    <div>
-        <a href="/materials/">
-            Документы        </a>
-    </div>
-                </div>
-                <div class="footer__info">
-                    <a href="tel:88005558965" class="footer__phone">
-                        <svg class="icons">
-                            <use xlink:href="/local/templates/trialli/img/icons.svg#phone"></use>
-                        </svg>
-                        <span>8 800 555-89-65</span></a>
-                        <div class="footer__social">
-        <nav class="nav-social">
-                            <a href="https://vk.com/trialli_ru" target="_blank">
-                    <svg class="icons">
-                        <use xlink:href="/local/templates/trialli/img/social.svg#vk"></use>
-                    </svg>
-                </a>
-                            <a href="https://www.youtube.com/user/carvilleracing/" target="_blank">
-                    <svg class="icons">
-                        <use xlink:href="/local/templates/trialli/img/social.svg#youtube"></use>
-                    </svg>
-                </a>
-                            <a href="https://www.youtube.com/user/carvilleracing/" target="_blank">
-                    <svg class="icons">
-                        <use xlink:href="/local/templates/trialli/img/social.svg#r"></use>
-                    </svg>
-                </a>
-                            <a href="https://www.drive2.ru/o/carvilleshop/" target="_blank">
-                    <svg class="icons">
-                        <use xlink:href="/local/templates/trialli/img/social.svg#d2"></use>
-                    </svg>
-                </a>
-                            <a href="https://t.me/carvilleru" target="_blank">
-                    <svg class="icons">
-                        <use xlink:href="/local/templates/trialli/img/social.svg#telegram"></use>
-                    </svg>
-                </a>
-                    </nav>
-    </div>
+      <div class="footer__center">
+        <div class="footer__about">
+          <div class="footer__logotype">
+            <div class="logo-image"><img src="/local/templates/trialli/img/logo-mini.svg" alt="" /></div>
+          </div>
+        </div>
+        <div class="footer__menu">
 
-                </div>
+          <div>
+            <a href="/about/">
+              О бренде </a>
+          </div>
+          <div>
+            <a href="/about/garantiynye-obyazatelstva/">
+              Гарантия </a>
+          </div>
+          <div>
+            <a href="/where-buy/">
+              Точки продаж </a>
+          </div>
+          <div>
+            <a href="/materials/">
+              Документы </a>
+          </div>
         </div>
-        <div class="footer__center footer_second">
-            <div class="footer__about">
-                <div class="footer__lasttext"> 2026 © ООО "ЭРЛАЙН".<br/>Производитель автозапчастей и автоаксессуаров.<br/>Все
-                    права защищены. Реализация в РФ и СНГ.
-                </div>
-            </div>
-            <nav class="footer__nav">
-                <ul>
-                    <li><a class="policy_link" href="/private-policy/">Пользовательское соглашение</a></li>
-                </ul>
+        <div class="footer__info">
+          <a href="tel:88005558965" class="footer__phone">
+            <svg class="icons">
+              <use xlink:href="/local/templates/trialli/img/icons.svg#phone"></use>
+            </svg>
+            <span>8 800 555-89-65</span></a>
+          <div class="footer__social">
+            <nav class="nav-social">
+              <a href="https://vk.com/trialli_ru" target="_blank">
+                <svg class="icons">
+                  <use xlink:href="/local/templates/trialli/img/social.svg#vk"></use>
+                </svg>
+              </a>
+              <a href="https://www.youtube.com/user/carvilleracing/" target="_blank">
+                <svg class="icons">
+                  <use xlink:href="/local/templates/trialli/img/social.svg#youtube"></use>
+                </svg>
+              </a>
+              <a href="https://www.youtube.com/user/carvilleracing/" target="_blank">
+                <svg class="icons">
+                  <use xlink:href="/local/templates/trialli/img/social.svg#r"></use>
+                </svg>
+              </a>
+              <a href="https://www.drive2.ru/o/carvilleshop/" target="_blank">
+                <svg class="icons">
+                  <use xlink:href="/local/templates/trialli/img/social.svg#d2"></use>
+                </svg>
+              </a>
+              <a href="https://t.me/carvilleru" target="_blank">
+                <svg class="icons">
+                  <use xlink:href="/local/templates/trialli/img/social.svg#telegram"></use>
+                </svg>
+              </a>
             </nav>
+          </div>
+
         </div>
+      </div>
+      <div class="footer__center footer_second">
+        <div class="footer__about">
+          <div class="footer__lasttext"> 2026 © ООО "ЭРЛАЙН".<br />Производитель автозапчастей и
+            автоаксессуаров.<br />Все
+            права защищены. Реализация в РФ и СНГ.
+          </div>
+        </div>
+        <nav class="footer__nav">
+          <ul>
+            <li><a class="policy_link" href="/private-policy/">Пользовательское соглашение</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
-</footer>
+  </footer>
 
   <script src="../local/templates/trialli/npm/swiper-bundle.min.js"></script>
   <script src="../local/templates/trialli/js/new-page.js"></script>
 </body>
+
 </html>
