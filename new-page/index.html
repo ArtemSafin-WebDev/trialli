@@ -101,6 +101,66 @@
     </div>
   </div>
 
+  <section class="new-hero-search" aria-label="Подбор запчастей по автомобилю">
+    <div class="new-hero-search__inner">
+      <div class="new-hero-search__panel">
+        <div class="new-hero-search__top">
+          <h2 class="new-hero-search__title">
+            <span class="new-hero-search__title-accent">ПОДБЕРИТЕ ДЕТАЛИ</span>
+            <span class="new-hero-search__title-main">ДЛЯ СВОЕГО АВТОМОБИЛЯ</span>
+          </h2>
+          <a class="new-hero-search__vin-btn" href="#vin-modal">Запросить подбор по VIN</a>
+        </div>
+
+        <div class="new-hero-search__search-wrap">
+          <div class="form-search-catalog__filter new-hero-search__filter" id="newPageSearchCar">
+            <div class="form-search-catalog__select all-mark-select-block">
+              <select name="mark" class="select-default js-custom-select-car-newpage">
+                <option value="0">Марка</option>
+              </select>
+            </div>
+            <div class="form-search-catalog__select all-model-select-block">
+              <select name="model" class="select-default js-custom-select-car-newpage">
+                <option value="0">Модель</option>
+              </select>
+            </div>
+            <div class="form-search-catalog__select all-modification-select-block">
+              <select name="modification" class="select-default js-custom-select-car-newpage">
+                <option value="0">Модификация</option>
+              </select>
+            </div>
+            <div class="form-search-catalog__select all-category-select-block">
+              <select name="category" class="select-default js-custom-select-car-newpage">
+                <option value="0" data-url="/catalogue/">Категория</option>
+                <option value="2040" data-url="/catalogue/tormoznaya-sistema/">Тормозная система</option>
+                <option value="3176" data-url="/catalogue/amortizatory-i-opory/">Амортизаторы и опоры</option>
+                <option value="3177" data-url="/catalogue/remni-i-roliki/">Ремни и Ролики</option>
+                <option value="2912" data-url="/catalogue/sistema-vypuska-otrabotavshikh-gazov/">Система выпуска отработавших газов</option>
+                <option value="3179" data-url="/catalogue/stupicy-i-remkomplekty/">Ступицы и ремкомплекты</option>
+                <option value="3180" data-url="/catalogue/sceplenie/">Сцепление</option>
+                <option value="3188" data-url="/catalogue/sruhsy-i-privody/">ШРУСы и приводы</option>
+                <option value="2999" data-url="/catalogue/gazovye-upory/">Газовые упоры</option>
+                <option value="2048" data-url="/catalogue/podshipniki/">Подшипники</option>
+                <option value="2067" data-url="/catalogue/prokladki/">Прокладки</option>
+                <option value="2056" data-url="/catalogue/rezinotekhnicheskie-izdeliya/">Резинотехнические изделия</option>
+                <option value="2052" data-url="/catalogue/rulevoe-upravlenie-i-podveska/">Рулевое управление и подвеска</option>
+                <option value="3292" data-url="/catalogue/amortizatory-kabin/">Амортизаторы кабин</option>
+                <option value="3293" data-url="/catalogue/osi-stupitsy-zadnego-kolesa/">Оси ступицы заднего колеса</option>
+                <option value="3294" data-url="/catalogue/pruzhiny/">Пружины</option>
+                <option value="3199" data-url="/catalogue/reklama-trialli/">Реклама TRIALLI</option>
+                <option value="3167" data-url="/catalogue/soputstvuyushchie-tovary-trialli/">Сопутствующие товары TRIALLI</option>
+                <option value="3201" data-url="/catalogue/stendy-trialli/">Стенды TRIALLI</option>
+                <option value="3202" data-url="/catalogue/archive/">Выведено из ассортимента</option>
+              </select>
+            </div>
+            <div class="form-search-catalog__button">
+              <button class="btn btn-filled js-active-filter-all-newpage" type="button">Найти</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
 
   <main class="promo-page">
@@ -711,6 +771,128 @@
     </div>
   </footer>
 
+  <script src="../local/templates/trialli/npm/jquery.min.js"></script>
+  <script src="../local/templates/trialli/npm/jquery.custom-select.js"></script>
+  <script>
+    (function () {
+      if (typeof window.jQuery === "undefined" || typeof jQuery.fn.customSelect !== "function") {
+        return;
+      }
+
+      var allCodesSelect = {
+        category: { code: "category", name: "Категория" },
+        mark: { code: "mark", name: "Марка" },
+        model: { code: "model", name: "Модель" },
+        modification: { code: "modification", name: "Модификация" }
+      };
+
+      function getFilterRoot() {
+        return jQuery("#newPageSearchCar");
+      }
+
+      function collectAllValues(root) {
+        var allProp = {};
+        jQuery.each(allCodesSelect, function (index) {
+          var value = root.find('.js-custom-select-car-newpage[name="' + index + '"]').val();
+          allProp[index] = value;
+        });
+        return allProp;
+      }
+
+      function resetSelectWithOptions(selectItem, optionsMap, placeholderText) {
+        selectItem.empty();
+        selectItem.append('<option value="">' + placeholderText + "</option>");
+        jQuery.each(optionsMap, function (optionValue, optionText) {
+          selectItem.append('<option value="' + optionValue + '">' + optionText + "</option>");
+        });
+        selectItem.customSelect("reset");
+      }
+
+      function setAllList(data, root) {
+        jQuery.each(data, function (index, value) {
+          var selectItem = root.find('.js-custom-select-car-newpage[name="' + index + '"]');
+          if (!selectItem.length) {
+            return;
+          }
+          resetSelectWithOptions(selectItem, value, allCodesSelect[index].name);
+        });
+      }
+
+      jQuery(document).on("change", "#newPageSearchCar .js-custom-select-car-newpage", function () {
+        var root = getFilterRoot();
+        var choicesCode = jQuery(this).val();
+        var choicesName = jQuery(this).attr("name");
+
+        jQuery.ajax({
+          async: true,
+          type: "POST",
+          dataType: "json",
+          data: {
+            mode: "ajax",
+            type: "all-filter",
+            typeName: choicesName,
+            allProp: collectAllValues(root),
+            value: choicesCode
+          },
+          url: "/local/components/carville/products.filter/templates/top-trialli/ajax.php",
+          success: function (data) {
+            setAllList(data, root);
+          }
+        });
+      });
+
+      jQuery(document).on("click", ".js-active-filter-all-newpage", function () {
+        var root = getFilterRoot();
+        var allProp = collectAllValues(root);
+        var newUrl = "";
+
+        if (allProp.category !== "" && allProp.category !== "0") {
+          jQuery.each(allProp, function (index, value) {
+            if (index === "category") {
+              var urlCat = root.find('.js-custom-select-car-newpage[name="category"] option[value="' + allProp.category + '"]').attr("data-url");
+              if (typeof urlCat !== "undefined") {
+                newUrl = urlCat;
+              }
+            }
+
+            if (value !== "" && value !== "0") {
+              if (index === "mark" || index === "model") {
+                newUrl += value + "/";
+              }
+              if (index === "modification") {
+                newUrl += "?engine=" + value;
+              }
+            }
+          });
+
+          if (newUrl !== "") {
+            window.location.href = newUrl;
+          }
+          return;
+        }
+
+        var categoryBlock = root.find(".all-category-select-block");
+        categoryBlock.addClass("error");
+        if (!categoryBlock.find(".error-text").length) {
+          categoryBlock.append('<div class="error-text">Необходимо заполнить поле «Категория»</div>');
+        }
+
+        setTimeout(function () {
+          categoryBlock.removeClass("error");
+          categoryBlock.find(".error-text").remove();
+        }, 3000);
+      });
+
+      jQuery(function () {
+        jQuery("#newPageSearchCar .select-default").customSelect({
+          block: "select-default",
+          includeValue: true,
+          search: true
+        });
+        jQuery('#newPageSearchCar select[name="category"]').trigger("change");
+      });
+    })();
+  </script>
   <script src="../local/templates/trialli/npm/swiper-bundle.min.js"></script>
   <script src="../local/templates/trialli/js/new-page.js"></script>
 </body>
