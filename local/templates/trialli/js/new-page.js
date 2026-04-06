@@ -1,4 +1,68 @@
 (function () {
+  function fallbackCopyText(text) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "absolute";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {
+      copied = false;
+    }
+
+    document.body.removeChild(area);
+    return copied;
+  }
+
+  function copyText(text) {
+    if (
+      navigator.clipboard &&
+      typeof navigator.clipboard.writeText === "function" &&
+      window.isSecureContext
+    ) {
+      return navigator.clipboard
+        .writeText(text)
+        .then(function () {
+          return true;
+        })
+        .catch(function () {
+          return fallbackCopyText(text);
+        });
+    }
+
+    return Promise.resolve(fallbackCopyText(text));
+  }
+
+  function initSkuCopyButtons() {
+    const skuButtons = document.querySelectorAll(
+      ".product-card__sku-row[data-copy-text]",
+    );
+
+    skuButtons.forEach(function (button) {
+      if (button.dataset.copyBound === "1") {
+        return;
+      }
+
+      button.dataset.copyBound = "1";
+      button.addEventListener("click", function () {
+        const text = button.dataset.copyText;
+
+        if (!text) {
+          return;
+        }
+
+        copyText(text);
+      });
+    });
+  }
+
+  initSkuCopyButtons();
+
   if (typeof Swiper === "undefined") {
     return;
   }
@@ -84,8 +148,6 @@
       const thumbsSwiper = new Swiper(thumbsElement, {
         slidesPerView: "auto",
         spaceBetween: 8,
-        centeredSlides: true,
-        centeredSlidesBounds: true,
         watchSlidesProgress: true,
         slideToClickedSlide: true,
         allowTouchMove: false,
