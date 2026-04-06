@@ -1,3 +1,217 @@
+.new-page-body {
+  overflow: visible;
+}
+
+.new-header {
+  background-color: #0d2026;
+}
+
+.new-header__top {
+  background-color: #0d2026;
+  padding: 1.2rem 0 1.6rem;
+}
+
+.new-header__top-inner {
+  width: 120rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.new-header__menu {
+  display: flex;
+  align-items: center;
+  gap: 3.2rem;
+}
+
+.new-header__menu-link {
+  color: #fff;
+  font-family: "TTHover", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+.new-header__menu-link:hover,
+.new-header__menu-link:focus-visible {
+  color: #bed600;
+}
+
+.new-header__social {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.new-header__social-link {
+  width: 3.1rem;
+  aspect-ratio: 1 / 1;
+  border: 0.1rem solid #525252;
+  border-width: 0.1rem !important;
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.new-header__social-link:hover,
+.new-header__social-link:focus-visible {
+  border-color: #bed600;
+}
+
+.new-header__social-icon--vk {
+  width: 1.232rem;
+  height: 1.1rem;
+  display: block;
+}
+
+.new-header__social-icon--telegram {
+  width: 1.158rem;
+  height: 1.1rem;
+  display: block;
+}
+
+.new-header__social-icon--r {
+  width: 1.5rem;
+  height: 1rem;
+  display: block;
+}
+
+.new-header__bottom {
+  position: sticky;
+
+  z-index: 60;
+  margin-bottom: 1.6rem;
+  top: 0.8rem;
+}
+
+.new-header__bottom-inner {
+  width: 120rem;
+  margin: 0 auto;
+}
+
+.new-header__panel {
+  border-radius: 1rem;
+  background-color: #162d35;
+  padding: 2.4rem;
+  display: flex;
+  align-items: center;
+  gap: 5.8rem;
+}
+
+.new-header__logo-link {
+  display: block;
+  flex-shrink: 0;
+}
+
+.new-header__logo {
+  width: 9.2rem;
+  height: auto;
+  display: block;
+}
+
+.new-header__controls {
+  display: flex;
+  align-items: center;
+  gap: 3.2rem;
+  flex: 1;
+}
+
+.new-header__catalog-link {
+  border: 0.1rem solid #bed600;
+  border-width: 0.1rem !important;
+  border-radius: 3.5rem;
+  padding: 1.1rem 4.9rem;
+  color: #fff;
+  font-family: "TTHover", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.new-header__catalog-link:hover,
+.new-header__catalog-link:focus-visible {
+  background-color: rgba(190, 214, 0, 0.12);
+}
+
+.new-header__search {
+  border: 0.1rem solid #fff;
+  border-width: 0.1rem !important;
+  border-radius: 4rem;
+  padding: 0 0 0 2.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex: 1;
+}
+
+.new-header__search-label {
+  flex: 1;
+}
+
+.new-header__search-input {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: #fff;
+  font-family: "TTHover", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.new-header__search-input::placeholder {
+  color: #9d9d9d;
+  opacity: 1;
+}
+
+.new-header__search-input:focus {
+  outline: none;
+}
+
+.new-header__round-button {
+  width: 4rem;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 50%;
+  background-color: #bed600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  margin: -1px;
+  margin-left: 0;
+}
+
+.new-header__round-button:hover,
+.new-header__round-button:focus-visible {
+  background-color: #d6f100;
+}
+
+.new-header__round-icon--search {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: block;
+}
+
+.new-header__round-icon--cart {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: block;
+}
+
 .mini-banner {
   display: block;
   color: #0d2026;
