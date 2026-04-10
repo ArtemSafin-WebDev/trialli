@@ -34,6 +34,24 @@ function copyToClipboard(element) {
     document.execCommand("copy");
     $temp.remove();
 }
+
+function redirectLegacyNewsPages() {
+    var newsRedirects = {
+        "/catalogue/tormoznaya-sistema/": "/catalogue/tormoznaya-sistema/news/",
+        "/catalogue/amortizatory-i-opory/": "/catalogue/amortizatory-i-opory/news/",
+        "/catalogue/remni-i-roliki/": "/catalogue/remni-i-roliki/news/",
+        "/catalogue/stupicy-i-remkomplekty/": "/catalogue/stupicy-i-remkomplekty/news/",
+        "/catalogue/sceplenie/": "/catalogue/sceplenie/news/"
+    };
+    var targetPath = newsRedirects[window.location.pathname];
+    var params = new URLSearchParams(window.location.search);
+
+    if (params.get("news") === "Y" && targetPath) {
+        params.delete("news");
+        window.location.replace(targetPath + (params.toString() ? "?" + params.toString() : ""));
+    }
+}
+
 var loadingStoris = false;
 
 function getAjaxStories(loadStorDiv) {
@@ -617,6 +635,7 @@ function initMainStories() {
 
 /* Избранное */
 $(document).ready(function () {
+    redirectLegacyNewsPages();
     initGlobal();
     setActiveFav();
 
