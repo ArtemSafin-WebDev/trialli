@@ -1,4 +1,151 @@
 (function () {
+  function initHeroSearchMobileToggle() {
+    const heroSearch = document.querySelector(".new-hero-search");
+
+    if (!heroSearch) {
+      return;
+    }
+
+    const mobileTrigger = heroSearch.querySelector(
+      ".new-hero-search__mobile-trigger",
+    );
+    const searchWrap = heroSearch.querySelector(".new-hero-search__search-wrap");
+    const mobileMedia = window.matchMedia("(max-width: 599.98px)");
+
+    if (!mobileTrigger || !searchWrap) {
+      return;
+    }
+
+    function syncState(isOpen) {
+      heroSearch.classList.toggle("is-mobile-search-open", isOpen);
+      mobileTrigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    function closeSearch() {
+      syncState(false);
+    }
+
+    mobileTrigger.addEventListener("click", function () {
+      if (!mobileMedia.matches) {
+        return;
+      }
+
+      syncState(!heroSearch.classList.contains("is-mobile-search-open"));
+    });
+
+    if (typeof mobileMedia.addEventListener === "function") {
+      mobileMedia.addEventListener("change", function (event) {
+        if (!event.matches) {
+          closeSearch();
+        }
+      });
+    } else if (typeof mobileMedia.addListener === "function") {
+      mobileMedia.addListener(function (event) {
+        if (!event.matches) {
+          closeSearch();
+        }
+      });
+    }
+
+    closeSearch();
+  }
+
+  function initMobileHeaderSearch() {
+    const headerPanel = document.querySelector(".new-header__panel");
+
+    if (!headerPanel) {
+      return;
+    }
+
+    const searchToggle = headerPanel.querySelector(
+      ".new-header__icon-button--search",
+    );
+    const searchCancel = headerPanel.querySelector(".new-header__search-cancel");
+    const searchForm = headerPanel.querySelector(".new-header__search");
+    const searchInput = headerPanel.querySelector(".new-header__search-input");
+
+    if (!searchToggle || !searchCancel || !searchForm || !searchInput) {
+      return;
+    }
+
+    const mobileMedia = window.matchMedia("(max-width: 599.98px)");
+
+    function syncPlaceholder() {
+      const desktopPlaceholder = searchInput.dataset.desktopPlaceholder;
+      const mobilePlaceholder = searchInput.dataset.mobilePlaceholder;
+      const isSearchOpen = headerPanel.classList.contains("is-mobile-search-open");
+
+      searchInput.placeholder =
+        mobileMedia.matches && isSearchOpen && mobilePlaceholder
+          ? mobilePlaceholder
+          : desktopPlaceholder || searchInput.placeholder;
+    }
+
+    function closeSearch() {
+      headerPanel.classList.remove("is-mobile-search-open");
+      searchToggle.setAttribute("aria-expanded", "false");
+      syncPlaceholder();
+    }
+
+    function openSearch() {
+      if (!mobileMedia.matches) {
+        return;
+      }
+
+      headerPanel.classList.add("is-mobile-search-open");
+      searchToggle.setAttribute("aria-expanded", "true");
+      syncPlaceholder();
+
+      window.requestAnimationFrame(function () {
+        searchInput.focus();
+
+        if (typeof searchInput.setSelectionRange === "function") {
+          const valueLength = searchInput.value.length;
+          searchInput.setSelectionRange(valueLength, valueLength);
+        }
+      });
+    }
+
+    searchToggle.addEventListener("click", function () {
+      if (headerPanel.classList.contains("is-mobile-search-open")) {
+        closeSearch();
+        return;
+      }
+
+      openSearch();
+    });
+
+    searchCancel.addEventListener("click", function () {
+      closeSearch();
+    });
+
+    searchForm.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeSearch();
+      }
+    });
+
+    if (typeof mobileMedia.addEventListener === "function") {
+      mobileMedia.addEventListener("change", function (event) {
+        if (!event.matches) {
+          closeSearch();
+        } else {
+          syncPlaceholder();
+        }
+      });
+    } else if (typeof mobileMedia.addListener === "function") {
+      mobileMedia.addListener(function (event) {
+        if (!event.matches) {
+          closeSearch();
+        } else {
+          syncPlaceholder();
+        }
+      });
+    }
+
+    syncPlaceholder();
+  }
+
   function fallbackCopyText(text) {
     const area = document.createElement("textarea");
     area.value = text;
@@ -61,6 +208,8 @@
     });
   }
 
+  initHeroSearchMobileToggle();
+  initMobileHeaderSearch();
   initSkuCopyButtons();
 
   if (typeof Swiper === "undefined") {
@@ -149,32 +298,103 @@
         slidesPerView: "auto",
         spaceBetween: 8,
         watchSlidesProgress: true,
-        slideToClickedSlide: true,
         allowTouchMove: false,
         nested: true,
       });
 
-      new Swiper(mainSliderElement, {
+      const mainSwiper = new Swiper(mainSliderElement, {
         speed: 450,
         effect: "fade",
         fadeEffect: {
           crossFade: true,
         },
+        allowTouchMove: false,
+        simulateTouch: false,
         nested: true,
         thumbs: {
           swiper: thumbsSwiper,
         },
       });
+
+      thumbsElement.addEventListener(
+        "click",
+        function (event) {
+          const thumbSlide = event.target.closest(".swiper-slide");
+
+          if (!thumbSlide || !thumbsElement.contains(thumbSlide)) {
+            return;
+          }
+
+          const slideIndex = thumbsSwiper.slides.indexOf(thumbSlide);
+
+          if (slideIndex < 0 || slideIndex === mainSwiper.activeIndex) {
+            return;
+          }
+
+          mainSwiper.slideTo(slideIndex);
+        },
+        true,
+      );
     });
   }
 
   initProductCardGalleries();
+  const catalogGridSliderElement = document.querySelector(".catalog-grid__slider");
+
+  function initCatalogGridMobileSlider() {
+    const sliderElement = catalogGridSliderElement;
+
+    if (!sliderElement) {
+      return null;
+    }
+
+    return new Swiper(sliderElement, {
+      speed: 550,
+      spaceBetween: 8,
+      slidesPerView: "auto",
+      slidesPerGroup: 2,
+      watchOverflow: true,
+      grid: {
+        rows: 2,
+        fill: "row",
+      },
+    });
+  }
+
+  const catalogGridMobileMedia = window.matchMedia("(max-width: 599.98px)");
+  let catalogGridSlider = null;
+
+  function syncCatalogGridSlider() {
+    if (catalogGridMobileMedia.matches) {
+      if (!catalogGridSlider) {
+        catalogGridSlider = initCatalogGridMobileSlider();
+      } else {
+        catalogGridSlider.update();
+      }
+
+      return;
+    }
+
+    if (catalogGridSlider) {
+      catalogGridSlider.destroy(true, true);
+      catalogGridSlider = null;
+    }
+  }
+
+  syncCatalogGridSlider();
+
+  if (typeof catalogGridMobileMedia.addEventListener === "function") {
+    catalogGridMobileMedia.addEventListener("change", syncCatalogGridSlider);
+  } else if (typeof catalogGridMobileMedia.addListener === "function") {
+    catalogGridMobileMedia.addListener(syncCatalogGridSlider);
+  }
 
   const sliderConfigs = [
     {
       sliderSelector: ".weekly-products__slider",
       prevSelector: ".weekly-products__nav-btn--prev",
       nextSelector: ".weekly-products__nav-btn--next",
+      defaultSpaceBetween: 16,
       hasStartFade: true,
       hasEndFade: true,
     },
@@ -182,6 +402,8 @@
       sliderSelector: ".news-slider__slider",
       prevSelector: ".news-slider__nav-btn--prev",
       nextSelector: ".news-slider__nav-btn--next",
+      defaultSpaceBetween: 16,
+      mobileSpaceBetween: 8,
       hasStartFade: true,
       hasEndFade: true,
     },
@@ -198,13 +420,29 @@
       const prevBtn = document.querySelector(config.prevSelector);
       const nextBtn = document.querySelector(config.nextSelector);
       const hasNavigation = Boolean(prevBtn && nextBtn);
+      const defaultSpaceBetween = config.defaultSpaceBetween || 16;
+      const mobileSpaceBetween =
+        typeof config.mobileSpaceBetween === "number"
+          ? config.mobileSpaceBetween
+          : defaultSpaceBetween;
 
       const slider = new Swiper(sliderElement, {
         init: false,
         speed: 550,
-        spaceBetween: 16,
+        spaceBetween: defaultSpaceBetween,
         slidesPerView: "auto",
         watchOverflow: false,
+        breakpoints:
+          mobileSpaceBetween !== defaultSpaceBetween
+            ? {
+                0: {
+                  spaceBetween: mobileSpaceBetween,
+                },
+                600: {
+                  spaceBetween: defaultSpaceBetween,
+                },
+              }
+            : undefined,
         navigation: hasNavigation
           ? {
               prevEl: prevBtn,
@@ -249,6 +487,8 @@
   }
 
   window.addEventListener("resize", function () {
+    syncCatalogGridSlider();
+
     instances.forEach(function (instance) {
       instance.slider.update();
       instance.syncFades();
