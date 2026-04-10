@@ -143,7 +143,123 @@
       });
     }
 
+    headerPanel.newPageMobileSearch = {
+      open: openSearch,
+      close: closeSearch,
+    };
+
     syncPlaceholder();
+  }
+
+  function initMobileMenu() {
+    const burgerButton = document.querySelector(".new-header__icon-button--burger");
+    const menu = document.querySelector(".new-mobile-menu");
+
+    if (!burgerButton || !menu) {
+      return;
+    }
+
+    const closeButton = menu.querySelector(".new-mobile-menu__icon-button--close");
+    const searchButton = menu.querySelector(".new-mobile-menu__icon-button--search");
+    const menuLinks = menu.querySelectorAll(".new-mobile-menu__nav-link");
+    const headerPanel = document.querySelector(".new-header__panel");
+    const mobileSearch =
+      headerPanel && headerPanel.newPageMobileSearch
+        ? headerPanel.newPageMobileSearch
+        : null;
+    const mobileMedia = window.matchMedia("(max-width: 599.98px)");
+
+    if (!closeButton) {
+      return;
+    }
+
+    function syncState(isOpen) {
+      if (isOpen) {
+        menu.hidden = false;
+        menu.setAttribute("aria-hidden", "false");
+        burgerButton.setAttribute("aria-expanded", "true");
+        document.body.classList.add("is-mobile-menu-open");
+      } else {
+        menu.hidden = true;
+        menu.setAttribute("aria-hidden", "true");
+        burgerButton.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("is-mobile-menu-open");
+      }
+    }
+
+    function closeMenu(options) {
+      const shouldRestoreFocus = !options || options.restoreFocus !== false;
+
+      syncState(false);
+
+      if (shouldRestoreFocus) {
+        burgerButton.focus();
+      }
+    }
+
+    function openMenu() {
+      if (!mobileMedia.matches) {
+        return;
+      }
+
+      if (mobileSearch) {
+        mobileSearch.close();
+      }
+
+      syncState(true);
+      closeButton.focus();
+    }
+
+    burgerButton.addEventListener("click", function () {
+      if (menu.hidden) {
+        openMenu();
+        return;
+      }
+
+      closeMenu();
+    });
+
+    closeButton.addEventListener("click", function () {
+      closeMenu();
+    });
+
+    if (searchButton) {
+      searchButton.addEventListener("click", function () {
+        closeMenu({ restoreFocus: false });
+
+        if (mobileSearch) {
+          mobileSearch.open();
+        }
+      });
+    }
+
+    menuLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        closeMenu({ restoreFocus: false });
+      });
+    });
+
+    menu.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+
+    if (typeof mobileMedia.addEventListener === "function") {
+      mobileMedia.addEventListener("change", function (event) {
+        if (!event.matches) {
+          closeMenu({ restoreFocus: false });
+        }
+      });
+    } else if (typeof mobileMedia.addListener === "function") {
+      mobileMedia.addListener(function (event) {
+        if (!event.matches) {
+          closeMenu({ restoreFocus: false });
+        }
+      });
+    }
+
+    syncState(false);
   }
 
   function fallbackCopyText(text) {
@@ -210,6 +326,7 @@
 
   initHeroSearchMobileToggle();
   initMobileHeaderSearch();
+  initMobileMenu();
   initSkuCopyButtons();
 
   if (typeof Swiper === "undefined") {

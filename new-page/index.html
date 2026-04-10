@@ -100,7 +100,7 @@
             </button>
 
             <button class="new-header__icon-button new-header__icon-button--burger" type="button"
-              aria-label="Открыть меню">
+              aria-label="Открыть меню" aria-controls="new-mobile-menu" aria-expanded="false">
               <svg class="new-header__icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28"
                 viewBox="0 0 28 28" aria-hidden="true" focusable="false">
                 <path fill="currentColor"
@@ -118,6 +118,102 @@
           </button>
 
           <button class="new-header__search-cancel" type="button">Отмена</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="new-mobile-menu" id="new-mobile-menu" hidden aria-hidden="true">
+    <div class="new-mobile-menu__dialog" role="dialog" aria-modal="true" aria-label="Мобильное меню TRIALLI">
+      <div class="new-mobile-menu__top">
+        <a class="new-mobile-menu__logo-link" href="/" aria-label="TRIALLI">
+          <img class="new-mobile-menu__logo" src="../local/templates/trialli/img/new-page/header/logo.svg" alt="TRIALLI" />
+        </a>
+
+        <div class="new-mobile-menu__actions">
+          <button class="new-mobile-menu__icon-button new-mobile-menu__icon-button--search" type="button"
+            aria-label="Открыть поиск" aria-controls="new-header-search">
+            <svg class="new-mobile-menu__icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28"
+              viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+              <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"
+                d="M9.62484 1.83301C11.0878 1.83291 12.5217 2.24495 13.7616 3.02148C15.0013 3.79801 15.9971 4.90844 16.6356 6.22461C17.274 7.54082 17.5295 9.01048 17.3719 10.4648C17.2143 11.919 16.6504 13.2995 15.745 14.4482L19.0926 17.7959C19.2595 17.9688 19.3515 18.2011 19.3494 18.4414C19.3472 18.6816 19.2507 18.9112 19.0809 19.0811C18.911 19.2509 18.6814 19.3474 18.4412 19.3496C18.2009 19.3517 17.9686 19.2597 17.7957 19.0928L14.4481 15.7451C13.4724 16.514 12.3268 17.0382 11.1073 17.2744C9.88747 17.5107 8.62877 17.4516 7.43636 17.1025C6.244 16.7535 5.15254 16.1243 4.25277 15.2676C3.353 14.4108 2.67054 13.3516 2.26351 12.1777C1.85648 11.0038 1.73665 9.74942 1.91292 8.51953C2.08921 7.28966 2.55682 6.11972 3.27718 5.10742C3.99752 4.09517 4.9494 3.26974 6.05355 2.7002C7.15777 2.13064 8.38239 1.83312 9.62484 1.83301ZM9.62484 3.66699C8.04459 3.667 6.52935 4.29471 5.41195 5.41211C4.29455 6.52951 3.66683 8.04475 3.66683 9.625C3.66683 11.2052 4.29455 12.7205 5.41195 13.8379C6.52935 14.9553 8.04459 15.583 9.62484 15.583C11.2051 15.583 12.7203 14.9553 13.8377 13.8379C14.9551 12.7205 15.5828 11.2052 15.5828 9.625C15.5828 8.04475 14.9551 6.52951 13.8377 5.41211C12.7203 4.29471 11.2051 3.66699 9.62484 3.66699Z" />
+            </svg>
+          </button>
+
+          <button class="new-mobile-menu__icon-button new-mobile-menu__icon-button--close" type="button"
+            aria-label="Закрыть меню">
+            <svg class="new-mobile-menu__icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28"
+              viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+              <path fill="currentColor"
+                d="M16.372 14.4839L24.6316 6.22431C24.8706 5.97677 25.0029 5.64523 25 5.3011C24.997 4.95696 24.8589 4.62777 24.6156 4.38442C24.3722 4.14107 24.043 4.00304 23.6989 4.00005C23.3548 3.99706 23.0232 4.12935 22.7757 4.36843L14.5161 12.628L6.25657 4.36843C6.00903 4.12935 5.67749 3.99706 5.33335 4.00005C4.98922 4.00304 4.66003 4.14107 4.41668 4.38442C4.17333 4.62777 4.0353 4.95696 4.03231 5.3011C4.02932 5.64523 4.16161 5.97677 4.40069 6.22431L12.6603 14.4839L4.40069 22.7434C4.27533 22.8645 4.17534 23.0093 4.10656 23.1695C4.03777 23.3296 4.00156 23.5018 4.00005 23.6761C3.99854 23.8504 4.03174 24.0232 4.09774 24.1845C4.16373 24.3458 4.26119 24.4923 4.38442 24.6156C4.50766 24.7388 4.6542 24.8363 4.8155 24.9023C4.9768 24.9683 5.14963 25.0015 5.3239 25C5.49818 24.9984 5.6704 24.9622 5.83053 24.8934C5.99066 24.8247 6.13549 24.7247 6.25657 24.5993L14.5161 16.3397L22.7757 24.5993C23.0232 24.8384 23.3548 24.9707 23.6989 24.9677C24.043 24.9647 24.3722 24.8267 24.6156 24.5833C24.8589 24.34 24.997 24.0108 25 23.6666C25.0029 23.3225 24.8706 22.991 24.6316 22.7434L16.372 14.4839Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="new-mobile-menu__content">
+        <div class="new-mobile-menu__body">
+          <a class="new-mobile-menu__banner" href="https://carvilleshop.ru/" target="_blank" rel="noopener noreferrer"
+            aria-label="Перейти в официальный интернет-магазин carvilleshop.ru">
+            <span class="new-mobile-menu__banner-copy">
+              <span class="new-mobile-menu__banner-caption">Официальный интернет-магазин</span>
+              <span class="new-mobile-menu__banner-title">carvilleshop.ru</span>
+            </span>
+            <span class="new-mobile-menu__banner-action" aria-hidden="true">
+              <svg class="new-mobile-menu__banner-arrow" xmlns="http://www.w3.org/2000/svg" width="28" height="28"
+                viewBox="0 0 28 28" focusable="false">
+                <path d="M8 20L20 8M20 8H10.4M20 8V17.6" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+
+          <nav class="new-mobile-menu__nav" aria-label="Навигация в мобильном меню">
+            <a class="new-mobile-menu__nav-link" href="/about/garantiynye-obyazatelstva/">Гарантия</a>
+            <a class="new-mobile-menu__nav-link" href="/news/">Новости</a>
+            <a class="new-mobile-menu__nav-link" href="/about/">О бренде</a>
+            <a class="new-mobile-menu__nav-link" href="/where-buy/">Точки продаж</a>
+            <a class="new-mobile-menu__nav-link" href="/contacts/">Контакты</a>
+          </nav>
+        </div>
+
+        <div class="new-mobile-menu__footer">
+          <a class="new-mobile-menu__phone" href="tel:88005558965">8 800 555 89 65</a>
+
+          <div class="new-mobile-menu__social" aria-label="Социальные сети TRIALLI">
+            <a class="new-mobile-menu__social-link" href="https://vk.com/trialli_ru" target="_blank"
+              rel="noopener noreferrer" aria-label="ВКонтакте">
+              <svg class="new-mobile-menu__social-icon" viewBox="0 0 38 38" aria-hidden="true" focusable="false">
+                <use xlink:href="/local/templates/trialli/img/social.svg#vk"></use>
+              </svg>
+            </a>
+            <a class="new-mobile-menu__social-link" href="https://www.youtube.com/user/carvilleracing/" target="_blank"
+              rel="noopener noreferrer" aria-label="YouTube">
+              <svg class="new-mobile-menu__social-icon" viewBox="0 0 38 38" aria-hidden="true" focusable="false">
+                <use xlink:href="/local/templates/trialli/img/social.svg#youtube"></use>
+              </svg>
+            </a>
+            <a class="new-mobile-menu__social-link" href="https://www.youtube.com/user/carvilleracing/" target="_blank"
+              rel="noopener noreferrer" aria-label="Rutube">
+              <svg class="new-mobile-menu__social-icon" viewBox="0 0 38 38" aria-hidden="true" focusable="false">
+                <use xlink:href="/local/templates/trialli/img/social.svg#r"></use>
+              </svg>
+            </a>
+            <a class="new-mobile-menu__social-link" href="https://www.drive2.ru/o/carvilleshop/" target="_blank"
+              rel="noopener noreferrer" aria-label="Drive2">
+              <svg class="new-mobile-menu__social-icon" viewBox="0 0 38 38" aria-hidden="true" focusable="false">
+                <use xlink:href="/local/templates/trialli/img/social.svg#d2"></use>
+              </svg>
+            </a>
+            <a class="new-mobile-menu__social-link" href="https://t.me/carvilleru" target="_blank"
+              rel="noopener noreferrer" aria-label="Telegram">
+              <svg class="new-mobile-menu__social-icon" viewBox="0 0 38 38" aria-hidden="true" focusable="false">
+                <use xlink:href="/local/templates/trialli/img/social.svg#telegram"></use>
+              </svg>
+            </a>
+          </div>
+
+          <a class="new-mobile-menu__mail" href="mailto:mail@trialli.ru">mail@trialli.ru</a>
         </div>
       </div>
     </div>
